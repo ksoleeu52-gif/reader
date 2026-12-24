@@ -25,6 +25,7 @@ node scripts/check-reading.mjs           # every character appears once, nothing
 node scripts/check-features.mjs gestures # or: extras, library
 node scripts/check-listen.mjs wasm       # or: basic, broken-gpu
 node scripts/check-laptop.mjs
+node scripts/check-live.mjs app         # or: voice (checks the published site)
 ```
 
 ## How it fits together
