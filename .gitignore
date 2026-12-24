@@ -1,0 +1,7 @@
+node_modules
+dist
+samples
+public/ort
+public/pdfjs
+shots
+*.log

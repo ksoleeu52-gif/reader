@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Reader voice test</title>
+    <style>
+      :root { color-scheme: light dark; --ink: light-dark(#1f2421, #d6d3cc); --soft: light-dark(#5d6661, #96948e); --paper: light-dark(#fbfbf9, #000); --line: light-dark(#d9ddd9, #2b2c2b); --accent: light-dark(#2f5d50, #8fc2b0); --on: light-dark(#fff, #0b1512); }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+      main { max-width: 34rem; margin: 0 auto; padding: 24px 20px 48px; display: grid; gap: 22px; }
+      h1 { font-size: 1.4rem; margin: 0; } p { margin: 0; }
+      .soft { color: var(--soft); font-size: .92rem; }
+      fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+      label.opt { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; gap: 10px; align-items: baseline; }
+      label.opt small { display: block; color: var(--soft); }
+      label.opt:has(:checked) { border-color: var(--accent); outline: 1px solid var(--accent); }
+      input { accent-color: var(--accent); }
+      #passage { font: 1.12rem/1.65 Georgia, serif; }
+      button { font: inherit; font-weight: 600; min-height: 52px; border-radius: 12px; border: 0; background: var(--accent); color: var(--on); }
+      button.quiet { background: none; color: var(--accent); border: 1px solid var(--line); }
+      button:disabled { opacity: .5; }
+      dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; } dt { color: var(--soft); } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+      #verdict { font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Voice test</h1>
+      <p class="soft">Reads one paragraph with the Natural voice and measures whether this device can keep up. Nothing you do here is sent anywhere.</p>
+      <fieldset id="voices"><legend>Voice</legend></fieldset>
+      <fieldset id="engines"><legend>Engine</legend></fieldset>
+      <p id="passage"></p>
+      <button id="go">Download and play</button>
+      <p id="status" class="soft" role="status">Wi-Fi is best for the first download. It is kept on this device afterwards.</p>
+      <dl id="results"></dl>
+      <p id="verdict"></p>
+      <button id="copy" class="quiet" hidden>Copy results</button>
+    </main>
+    <script type="module" src="/src/voice-test.ts"></script>
+  </body>
+</html>

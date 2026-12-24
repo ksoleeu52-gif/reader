@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Reader",
+  "short_name": "Reader",
+  "description": "Turns PDF novels into comfortable pages and reads them aloud.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#fcfcfa",
+  "theme_color": "#fcfcfa",
+  "categories": ["books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
