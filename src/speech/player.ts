@@ -118,7 +118,7 @@ class Player {
     provider.setVoice(s.provider === 'natural' ? s.voice : s.basicVoice);
     provider.setRate(s.rate);
     this.mark();
-    this.set({ status: 'loading', error: '', slow: false, waiting: false });
+    this.set({ status: 'loading', error: '', waiting: false }); // `slow` stays: skipping must not hide the notice
     try {
       await provider.prepare((progress) => run === this.run && this.set({ progress }));
       if (run !== this.run) return;
@@ -202,6 +202,7 @@ class Player {
   }
   setRate(rate: number) {
     setSettings({ rate });
+    this.set({ slow: false }); // judged afresh at the new speed
     this.provider.setRate(rate);
   }
   dismissSlow() {
