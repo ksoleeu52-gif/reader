@@ -44,7 +44,7 @@ function serviceWorker(): Plugin {
       };
       walk(dist);
       // Large optional downloads and rarely needed files are cached on first use instead.
-      const skip = /^(ort|dict|pdfjs\/cmaps|pdfjs\/standard_fonts)\/|^sw\.js$|^\.nojekyll$|\.map$|\.wasm$/;
+      const skip = /^(ort|dict|pdfjs\/cmaps|pdfjs\/standard_fonts)\/|^sw\.js$|^\.nojekyll$|\.map$|\.wasm$|\.woff$|(cyrillic|greek|vietnamese)/;
       const precache = files.filter((f) => !skip.test(f)).sort();
       const hash = crypto.createHash('sha256');
       for (const f of precache) hash.update(f).update(fs.readFileSync(path.join(dist, f)));

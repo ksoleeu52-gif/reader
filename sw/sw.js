@@ -48,7 +48,7 @@ self.addEventListener('fetch', (e) => {
         if (path === '' || path === 'index.html') hit = await shell.match('./');
       }
       if (hit) return isolate(hit);
-      const cacheable = /\/(ort|dict|pdfjs)\//.test(url.pathname);
+      const cacheable = /\/(ort|dict|pdfjs)\/|\.woff2$/.test(url.pathname);
       if (cacheable) {
         const extra = await caches.open(EXTRA);
         const old = await extra.match(req);
